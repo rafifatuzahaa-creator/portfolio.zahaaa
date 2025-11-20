@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f7f7f7;
+            color: #333;
+        }
+
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 50px;
+            background: #a26b6b;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            z-index: 999;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #333;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #0d6efd;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background-image: url(BG\ WEBSITE\ PORTFOLIO.jpg)
+            background-size: cover;
+        }
+        body{
+            background-image: url(BG\ WEBSITE\ PORTFOLIO.jpg);
+            background-size: auto;
+        }
+
+        header h1 {
+            font-size: 3rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        section {
+            padding: 80px 100px;
+            text-align: center;
+        }
+
+        .content-box {
+            width: 80%;
+            margin: auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: .7s;
+        }
+
+        .content-box.show {
+            opacity: 1;
+            transform: translateY(0px);
+        }
+
+        .projects {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            padding: 20px;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+
+        .btn-contact {
+            padding: 15px 30px;
+            background: #0d6efd;
+            border: none;
+            border-radius: 8px;
+            color: rgb(255, 255, 255);
+            margin-top: 20px;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .btn-contact:hover {
+            background: #0846a2;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div><b>PORTOFOLIO</b></div>
+        <div>
+            <a href="#aboutMe">AboutMe</a>
+            <a href="#projects">Projek</a>
+            <a href="#contact">Kontak</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Hola!, Saya Zaha</h1>
+        <p>Seorang Mahasiswa dan Desainer yang tertarik pada dunia visual branding,
+            saya ingin belajar lebih lagi kedepan nya dan ingin terjun kedunia kreatif.</p>
+    </header>
+        
+        
+
+    <section id="AboutMe">
+        <div class="content-box">
+            <h2>AboutMe</h2>
+            <p>Saya memiliki minat yang besar pada ilustrasi, desain grafis, dan arahan seni. Portofolio ini merupakan kumpulan proyek terbaik
+                 yang pernah saya kerjakan, menampilkan berbagai eksplorasi visual dan proses kreatif 
+                yang mencerminkan gaya serta pendekatan saya dalam berkarya. Melalui setiap karya, saya berusaha menggabungkan estetika, konsep, 
+                dan komunikasi visual untuk menciptakan hasil yang menarik dan bermakna.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="content-box">
+            <h2>Projek Saya</h2>
+            <div class="projects">
+                <div class="card">
+                    <h3>Campus Project</h3>
+                    <p>Berisikan projek-projek saat saya dikampus.</p>
+                    <img src="BAJU UTS DGR html.jpg" width="100"
+                div>
+                <div class="card">
+                    <h3>Individual Project</h3>
+                    <p>Berisikan individual projek yang bisa dikategorikan hobi.</p>
+                    <img src="indi projek.JPEG" width="100"
+                div>
+                <div class="card">
+                    <h3>Work Project</h3>
+                    <p>Berisikan projek yang berkolaborasi dengan pihak lain.</p>
+                    <img src="cmps projek.png" width="100"
+                div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="content-box">
+            <h2>Kontak</h2>
+            <p>Tertarik bekerja sama? Klik tombol di bawah ini.</p>
+            <button class="btn-contact" onclick="openEmail()">Hubungi Saya</button>
+        </div>
+    </section>
+
+    <footer>
+        Copyright © 2025 - Portofolio Zaha
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('show');
+                }
+            });
+        });
+
+        document.querySelectorAll('.content-box').forEach(item => {
+            observer.observe(item);
+        });
+
+        function openEmail(){
+            window.location.href = "rafifatu.zahaa@gmail.com";
+        }
+    </script>
+</body>
+</html>
